@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${jobApplication.companyName} + ' · ApplyTrack'">Application · ApplyTrack</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="app-body">
+<div th:replace="~{fragments/layout :: sidebar(${activePage}, ${userName})}"></div>
+<main class="main-content">
+    <header class="page-header"><div><div class="breadcrumb"><a th:href="@{/applications}">APPLICATIONS</a> <span>/</span> DETAILS</div><h1 th:text="${jobApplication.companyName}">Company</h1><p th:text="${jobApplication.jobTitle}">Role</p></div><div class="header-actions"><a class="button button-secondary" th:href="@{/applications/{id}/edit(id=${jobApplication.id})}">Edit application</a><form th:action="@{/applications/{id}/delete(id=${jobApplication.id})}" method="post" onsubmit="return confirm('Delete this application? This cannot be undone.');"><button class="button button-danger" type="submit">Delete</button></form></div></header>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <section class="detail-grid">
+        <article class="panel detail-main">
+            <div class="detail-title"><span class="company-icon company-large company-neutral" th:text="${#strings.substring(jobApplication.companyName, 0, 1).toUpperCase()}">C</span><div><h2 th:text="${jobApplication.jobTitle}">Role</h2><span th:text="${jobApplication.companyName}">Company</span></div><span class="badge" th:classappend="${'status-' + #strings.toLowerCase(jobApplication.status.name())}" th:text="${jobApplication.status.label}">Applied</span></div>
+            <div class="detail-divider"></div>
+            <div class="detail-facts"><div><small>LOCATION</small><b th:text="${jobApplication.location ?: 'Not specified'}">Location</b></div><div><small>SALARY</small><b th:text="${jobApplication.salary ?: 'Not specified'}">Salary</b></div><div><small>APPLIED ON</small><b th:text="${#temporals.format(jobApplication.appliedDate, 'MMMM d, yyyy')}">Date</b></div><div><small>LAST UPDATED</small><b th:text="${#temporals.format(jobApplication.updatedAt, 'MMM d, yyyy')}">Date</b></div></div>
+            <div class="detail-block" th:if="${jobApplication.jobUrl}"><h3>Job posting</h3><a class="external-link" th:href="${jobApplication.jobUrl}" target="_blank" rel="noopener noreferrer" th:text="${jobApplication.jobUrl}">View job posting ↗</a></div>
+            <div class="detail-block" th:if="${jobApplication.notes}"><h3>Notes</h3><p class="preserve-lines" th:text="${jobApplication.notes}">Notes</p></div>
+        </article>
+        <aside class="detail-side">
+            <article class="panel detail-card"><h3>Interview</h3><div class="empty-inline compact-empty" th:if="${jobApplication.interviewDateTime == null}"><span class="empty-icon">◷</span><span>No interview scheduled yet.</span></div><div th:if="${jobApplication.interviewDateTime != null}" class="interview-detail"><b th:text="${#temporals.format(jobApplication.interviewDateTime, 'EEEE, MMMM d')}">Date</b><span th:text="${#temporals.format(jobApplication.interviewDateTime, 'h:mm a')}">Time</span><p th:if="${jobApplication.interviewDetails}" th:text="${jobApplication.interviewDetails}">Details</p></div><a class="subtle-link" th:href="@{/applications/{id}/edit(id=${jobApplication.id})}" th:text="${jobApplication.interviewDateTime == null ? 'Add interview details →' : 'Update interview →'}">Edit interview</a></article>
+            <article class="panel detail-card"><h3>Recruiter</h3><div th:if="${jobApplication.recruiterName == null and jobApplication.recruiterEmail == null}" class="empty-inline compact-empty"><span>No recruiter details added.</span></div><div th:if="${jobApplication.recruiterName != null or jobApplication.recruiterEmail != null}" class="recruiter-info"><b th:text="${jobApplication.recruiterName ?: 'Recruiter'}">Recruiter</b><a th:if="${jobApplication.recruiterEmail}" th:href="'mailto:' + ${jobApplication.recruiterEmail}" th:text="${jobApplication.recruiterEmail}">Email</a></div></article>
+        </aside>
+    </section>
+</main>
+</body>
+</html>

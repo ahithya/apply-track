@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ApplyTrack — make your next move</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="landing-page">
+<header class="landing-nav">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">A</span><span>ApplyTrack</span></a>
+    <nav>
+        <a class="text-link" th:href="@{/login}">Sign in</a>
+        <a class="button button-primary button-small" th:href="@{/register}">Create free account</a>
+    </nav>
+</header>
+<main>
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR CAREER, IN FOCUS</span>
+            <h1>Make every application <span>count.</span></h1>
+            <p class="hero-description">One calm, clear place to track your applications, prepare for interviews, and see how far you’ve come.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" th:href="@{/register}">Get started for free <span aria-hidden="true">→</span></a>
+                <a class="button button-secondary" th:href="@{/login}">I already have an account</a>
+            </div>
+            <p class="hero-note">Free to use · Your data stays yours</p>
+        </div>
+        <div class="hero-preview" aria-label="Preview of the ApplyTrack dashboard">
+            <div class="preview-window">
+                <div class="preview-top"><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-title">Your job search</span></div>
+                <div class="preview-content">
+                        <div class="preview-heading"><div><small>YOUR JOB SEARCH</small><h2>Progress, made clear</h2></div><span class="preview-avatar">A</span></div>
+                        <div class="preview-stats"><div><small>Applications</small><strong>Track</strong><span>every opportunity</span></div><div><small>Interviews</small><strong>Prepare</strong><span>for what’s next</span></div><div><small>Progress</small><strong>Celebrate</strong><span>every step forward</span></div></div>
+                        <div class="preview-list-title">A CLEARER PIPELINE <span>YOUR WORKSPACE</span></div>
+                        <div class="preview-row"><span class="company-icon company-blue">01</span><span class="preview-company"><b>Application sent</b><small>Keep roles and notes together</small></span><span class="preview-status status-applied">Applied</span></div>
+                        <div class="preview-row"><span class="company-icon company-violet">02</span><span class="preview-company"><b>Next steps</b><small>Know where to focus</small></span><span class="preview-status status-assessment">In progress</span></div>
+                        <div class="preview-row"><span class="company-icon company-green">03</span><span class="preview-company"><b>Interview details</b><small>Feel prepared and on time</small></span><span class="preview-status status-interview">Scheduled</span></div>
+                </div>
+            </div>
+            <div class="floating-note"><span class="floating-check">✓</span><span><b>Interview-ready</b><small>Keep details close at hand</small></span></div>
+        </div>
+    </section>
+    <section class="landing-benefits">
+        <div><span class="benefit-icon">01</span><h3>Stay organized</h3><p>Every role, recruiter, and note in one easy-to-find place.</p></div>
+        <div><span class="benefit-icon">02</span><h3>Feel prepared</h3><p>Know what’s next with clear interview dates and details.</p></div>
+        <div><span class="benefit-icon">03</span><h3>See your progress</h3><p>Turn a long search into small, visible wins.</p></div>
+    </section>
+</main>
+<footer class="landing-footer"><span>© 2026 ApplyTrack</span><span>Built for your next chapter.</span></footer>
+</body>
+</html>

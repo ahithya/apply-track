@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Interviews · ApplyTrack</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="app-body">
+<div th:replace="~{fragments/layout :: sidebar(${activePage}, ${userName})}"></div>
+<main class="main-content">
+    <header class="page-header"><div><div class="breadcrumb">WORKSPACE <span>/</span> INTERVIEWS</div><h1>Interview calendar</h1><p>Stay ready for every conversation.</p></div><a class="button button-primary" th:href="@{/applications}">Update an application</a></header>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <section class="panel interview-list-panel">
+        <div class="panel-heading"><div><span class="section-kicker kicker-green">UP NEXT</span><h2>Upcoming interviews</h2><p>Interviews scheduled from today onward.</p></div></div>
+        <div class="interview-list" th:if="${!#lists.isEmpty(upcoming)}"><article class="interview-card" th:each="jobApp : ${upcoming}">
+            <span class="date-tile large-date"><b th:text="${#temporals.format(jobApp.interviewDateTime, 'dd')}">14</b><small th:text="${#temporals.format(jobApp.interviewDateTime, 'MMM')}">OCT</small></span>
+            <div class="interview-card-main"><a th:href="@{/applications/{id}(id=${jobApp.id})}" class="interview-card-title" th:text="${jobApp.jobTitle}">Role</a><span th:text="${jobApp.companyName}">Company</span><span class="interview-time" th:text="${#temporals.format(jobApp.interviewDateTime, 'EEEE, MMMM d · h:mm a')}">Thursday, Oct 22 · 10:30 AM</span><span th:if="${jobApp.interviewDetails}" class="interview-extra" th:text="${jobApp.interviewDetails}">Round details</span></div>
+            <a class="button button-secondary button-small" th:href="@{/applications/{id}/edit(id=${jobApp.id})}">Edit details</a>
+        </article></div>
+        <div class="empty-table" th:if="${#lists.isEmpty(upcoming)}"><span class="empty-icon">◷</span><b>No upcoming interviews</b><span>When you add an interview date to an application, it’ll be listed here.</span><a class="button button-secondary button-small" th:href="@{/applications}">Browse applications</a></div>
+    </section>
+    <section class="panel interview-list-panel overdue-panel">
+        <div class="panel-heading"><div><span class="section-kicker kicker-amber">NEEDS ATTENTION</span><h2>Past interview dates</h2><p>These interview dates have passed. Update the application status or reschedule.</p></div></div>
+        <div class="interview-list" th:if="${!#lists.isEmpty(overdue)}"><article class="interview-card overdue-card" th:each="jobApp : ${overdue}">
+            <span class="date-tile overdue-date"><b th:text="${#temporals.format(jobApp.interviewDateTime, 'dd')}">14</b><small th:text="${#temporals.format(jobApp.interviewDateTime, 'MMM')}">OCT</small></span>
+            <div class="interview-card-main"><a th:href="@{/applications/{id}(id=${jobApp.id})}" class="interview-card-title" th:text="${jobApp.jobTitle}">Role</a><span th:text="${jobApp.companyName}">Company</span><span class="interview-time" th:text="${#temporals.format(jobApp.interviewDateTime, 'EEEE, MMMM d · h:mm a')}">Date</span></div>
+            <a class="button button-secondary button-small" th:href="@{/applications/{id}/edit(id=${jobApp.id})}">Update application</a>
+        </article></div>
+        <div class="empty-inline" th:if="${#lists.isEmpty(overdue)}"><span class="empty-icon">✓</span><b>You’re all caught up</b><span>No past interview dates need attention.</span></div>
+    </section>
+</main>
+</body>
+</html>

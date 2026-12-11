@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · ApplyTrack</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="auth-page">
+<a class="brand auth-brand" th:href="@{/}"><span class="brand-mark">A</span><span>ApplyTrack</span></a>
+<main class="auth-card">
+    <div class="auth-intro"><span class="auth-icon">↗</span><h1>Welcome back</h1><p>Pick up where you left off.</p></div>
+    <div th:if="${successMessage}" class="flash flash-success" role="status"><span>✓</span><span th:text="${successMessage}"></span></div>
+    <div th:if="${param.error}" class="flash flash-error" role="alert"><span>!</span><span>We couldn’t sign you in with those details. Please try again.</span></div>
+    <div th:if="${param.logout}" class="flash flash-success" role="status"><span>✓</span><span>You’ve been signed out.</span></div>
+    <form th:action="@{/login}" method="post" class="auth-form">
+        <label class="form-field">Email address<input type="email" name="username" autocomplete="email" placeholder="you@example.com" required autofocus></label>
+        <label class="form-field">Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" required></label>
+        <button type="submit" class="button button-primary button-wide">Sign in</button>
+    </form>
+    <p class="auth-foot">New to ApplyTrack? <a th:href="@{/register}">Create an account</a></p>
+</main>
+<p class="auth-back"><a th:href="@{/}">← Back to ApplyTrack</a></p>
+</body>
+</html>

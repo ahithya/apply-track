@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Analytics · ApplyTrack</title><link rel="stylesheet" th:href="@{/css/app.css}"><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js" integrity="sha384-zYPBGXwO4633CABX/5Spf6emCKUJCfoOkhOMYyxMsatqQZPnDblmmOewfjsIVWCM" crossorigin="anonymous" defer></script></head>
+<body class="app-body">
+<div th:replace="~{fragments/layout :: sidebar(${activePage}, ${userName})}"></div>
+<main class="main-content">
+    <header class="page-header"><div><div class="breadcrumb">WORKSPACE <span>/</span> ANALYTICS</div><h1>Your progress</h1><p>Every application is a step forward. Here’s your pipeline at a glance.</p></div><a class="button button-secondary" th:href="@{/applications}">View applications</a></header>
+    <section class="stats-grid analytics-stats">
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Total applications</span><span class="stat-icon icon-blue">▤</span></div><strong th:text="${stats.total}">0</strong><span class="stat-foot">In your pipeline</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Submitted</span><span class="stat-icon icon-violet">↗</span></div><strong th:text="${stats.submitted}">0</strong><span class="stat-foot">Awaiting a response</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Interviews scheduled</span><span class="stat-icon icon-amber">◷</span></div><strong th:text="${stats.interviews}">0</strong><span class="stat-foot">Upcoming conversations</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Offers received</span><span class="stat-icon icon-green">✦</span></div><strong th:text="${stats.offers}">0</strong><span class="stat-foot">A reason to celebrate</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Rejected</span><span class="stat-icon icon-rose">↘</span></div><strong th:text="${stats.rejected}">0</strong><span class="stat-foot">Closed applications</span></article>
+    </section>
+    <section class="panel analytics-panel">
+        <div class="panel-heading"><div><h2>Status distribution</h2><p>Applications grouped by their current status.</p></div></div>
+        <div th:if="${stats.total > 0}" class="analytics-chart"><canvas id="analyticsChart" aria-label="Application status distribution"></canvas></div>
+        <div th:if="${stats.total == 0}" class="empty-table"><span class="empty-icon">◌</span><b>Your analytics will grow with your pipeline</b><span>Add applications to see your job search distribution.</span><a class="button button-primary button-small" th:href="@{/applications/new}">Add an application</a></div>
+    </section>
+    <section class="panel insight-panel"><span class="insight-mark">✦</span><div><h2>Keep showing up</h2><p>Progress isn’t always linear. Keep tracking your effort, follow up thoughtfully, and celebrate each step forward.</p></div></section>
+</main>
+<script th:if="${stats.total > 0}" th:inline="javascript">
+    const analyticsLabels = [[${stats.chartLabels}]];
+    const analyticsValues = [[${stats.chartValues}]];
+    window.addEventListener("DOMContentLoaded", () => {
+        const canvas = document.getElementById("analyticsChart");
+        if (canvas && window.Chart) {
+            new Chart(canvas, {
+                type: "bar",
+                data: { labels: analyticsLabels, datasets: [{ label: "Applications", data: analyticsValues, backgroundColor: ["#597ef7", "#ae8bf5", "#f0b547", "#41bd8a", "#f27c83", "#9aa7ba"], borderRadius: 8, maxBarThickness: 54 }] },
+                options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#eff2f7" }, border: { display: false } }, x: { grid: { display: false }, border: { display: false } } }, plugins: { legend: { display: false } } }
+            });
+        }
+    });
+</script>
+</body>
+</html>

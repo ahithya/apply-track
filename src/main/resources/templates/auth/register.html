@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create account · ApplyTrack</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="auth-page">
+<a class="brand auth-brand" th:href="@{/}"><span class="brand-mark">A</span><span>ApplyTrack</span></a>
+<main class="auth-card">
+    <div class="auth-intro"><span class="auth-icon">✦</span><h1>Your next chapter starts here</h1><p>Create an account to organize your job search.</p></div>
+    <form th:action="@{/register}" th:object="${registrationForm}" method="post" class="auth-form">
+        <label class="form-field">Full name<input th:field="*{name}" autocomplete="name" placeholder="Alex Morgan" required><small class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small></label>
+        <label class="form-field">Email address<input type="email" th:field="*{email}" autocomplete="email" placeholder="you@example.com" required><small class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small></label>
+        <label class="form-field">Password<input type="password" th:field="*{password}" autocomplete="new-password" placeholder="At least 8 characters" required><small class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small></label>
+        <label class="form-field">Confirm password<input type="password" th:field="*{passwordConfirmation}" autocomplete="new-password" placeholder="Enter your password again" required><small class="field-error" th:if="${#fields.hasErrors('passwordConfirmation')}" th:errors="*{passwordConfirmation}"></small></label>
+        <button type="submit" class="button button-primary button-wide">Create account</button>
+    </form>
+    <p class="auth-foot">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+</main>
+<p class="auth-back"><a th:href="@{/}">← Back to ApplyTrack</a></p>
+</body>
+</html>

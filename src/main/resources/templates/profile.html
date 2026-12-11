@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Profile · ApplyTrack</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="app-body">
+<div th:replace="~{fragments/layout :: sidebar(${activePage}, ${userName})}"></div>
+<main class="main-content">
+    <header class="page-header"><div><div class="breadcrumb">WORKSPACE <span>/</span> PROFILE</div><h1>Your profile</h1><p>Manage the details associated with your account.</p></div></header>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <section class="panel profile-panel">
+        <div class="profile-heading"><span class="profile-avatar" th:text="${#strings.substring(userName, 0, 1).toUpperCase()}">A</span><div><h2 th:text="${userName}">Your name</h2><span>ApplyTrack member</span></div></div>
+        <form class="profile-form" th:action="@{/profile}" th:object="${profileForm}" method="post">
+            <label class="form-field">Full name<input th:field="*{name}" required maxlength="80"><small class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small></label>
+            <label class="form-field">Email address<input type="email" th:value="${email}" disabled><small>Your email is used to sign in and cannot be changed here.</small></label>
+            <button type="submit" class="button button-primary">Save profile</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

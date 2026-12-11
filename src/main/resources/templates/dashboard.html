@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overview · ApplyTrack</title><link rel="stylesheet" th:href="@{/css/app.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js" integrity="sha384-zYPBGXwO4633CABX/5Spf6emCKUJCfoOkhOMYyxMsatqQZPnDblmmOewfjsIVWCM" crossorigin="anonymous" defer></script>
+</head>
+<body class="app-body">
+<div th:replace="~{fragments/layout :: sidebar(${activePage}, ${userName})}"></div>
+<main class="main-content">
+    <header class="page-header">
+        <div><div class="breadcrumb">WORKSPACE <span>/</span> OVERVIEW</div><h1>Good to see you, <span th:text="${userName}">there</span></h1><p>Here’s what’s happening with your job search.</p></div>
+        <a class="button button-primary" th:href="@{/applications/new}"><span aria-hidden="true">＋</span> Add application</a>
+    </header>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Total applications</span><span class="stat-icon icon-blue">▤</span></div><strong th:text="${stats.total}">0</strong><span class="stat-foot">All-time applications</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Submitted</span><span class="stat-icon icon-violet">↗</span></div><strong th:text="${stats.submitted}">0</strong><span class="stat-foot">Awaiting a response</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Interviews scheduled</span><span class="stat-icon icon-amber">◷</span></div><strong th:text="${stats.interviews}">0</strong><span class="stat-foot">Upcoming conversations</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Offers received</span><span class="stat-icon icon-green">✦</span></div><strong th:text="${stats.offers}">0</strong><span class="stat-foot">A reason to celebrate</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Rejected</span><span class="stat-icon icon-rose">↘</span></div><strong th:text="${stats.rejected}">0</strong><span class="stat-foot">Closed applications</span></article>
+    </section>
+    <section class="dashboard-grid">
+        <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Application activity</h2><p>A snapshot of your progress by status.</p></div><a class="subtle-link" th:href="@{/analytics}">View analytics <span>→</span></a></div>
+            <div class="chart-area" th:if="${stats.total > 0}"><canvas id="statusChart" aria-label="Application status distribution"></canvas></div>
+            <div class="empty-chart" th:if="${stats.total == 0}"><span class="empty-icon">◌</span><b>Your activity will show up here</b><span>Add your first application to see your progress.</span><a th:href="@{/applications/new}">Add an application →</a></div>
+        </article>
+        <article class="panel upcoming-panel">
+            <div class="panel-heading"><div><h2>Upcoming interviews</h2><p>Your next opportunities to shine.</p></div><a class="subtle-link" th:href="@{/interviews}">View all <span>→</span></a></div>
+            <div th:if="${#lists.isEmpty(stats.upcoming)}" class="empty-inline"><span class="empty-icon">◷</span><b>No interviews scheduled</b><span>Add interview dates to your applications and they’ll appear here.</span></div>
+            <a th:each="interview : ${stats.upcoming}" class="interview-row" th:href="@{/applications/{id}(id=${interview.id})}">
+                <span class="date-tile"><b th:text="${#temporals.format(interview.interviewDateTime, 'dd')}">14</b><small th:text="${#temporals.format(interview.interviewDateTime, 'MMM')}">OCT</small></span>
+                <span class="interview-info"><b th:text="${interview.companyName}">Company</b><small th:text="${interview.jobTitle}">Role</small><small th:text="${#temporals.format(interview.interviewDateTime, 'h:mm a')}">10:30 AM</small></span>
+                <span class="row-arrow">→</span>
+            </a>
+        </article>
+    </section>
+    <section class="panel recent-panel">
+        <div class="panel-heading"><div><h2>Recent applications</h2><p>Keep an eye on the roles you’ve applied for.</p></div><a class="subtle-link" th:href="@{/applications}">All applications <span>→</span></a></div>
+        <div class="table-wrap" th:if="${!#lists.isEmpty(stats.recent)}">
+            <table><thead><tr><th>COMPANY &amp; ROLE</th><th>LOCATION</th><th>APPLIED</th><th>STATUS</th><th></th></tr></thead>
+                <tbody><tr th:each="jobApp : ${stats.recent}">
+                    <td><a class="company-cell" th:href="@{/applications/{id}(id=${jobApp.id})}"><span class="company-icon company-neutral" th:text="${#strings.substring(jobApp.companyName, 0, 1).toUpperCase()}">C</span><span><b th:text="${jobApp.companyName}">Company</b><small th:text="${jobApp.jobTitle}">Role</small></span></a></td>
+                    <td th:text="${jobApp.location ?: '—'}">Remote</td><td th:text="${#temporals.format(jobApp.appliedDate, 'MMM d, yyyy')}">Oct 14, 2026</td>
+                    <td><span class="badge" th:classappend="${'status-' + #strings.toLowerCase(jobApp.status.name())}" th:text="${jobApp.status.label}">Applied</span></td>
+                    <td><a class="table-action" th:href="@{/applications/{id}(id=${jobApp.id})}" aria-label="View application">→</a></td>
+                </tr></tbody>
+            </table>
+        </div>
+        <div th:if="${#lists.isEmpty(stats.recent)}" class="empty-table"><span class="empty-icon">▤</span><b>Your job search starts here</b><span>Add your first application to keep all your opportunities organized.</span><a class="button button-primary button-small" th:href="@{/applications/new}">Add your first application</a></div>
+    </section>
+</main>
+<script th:if="${stats.total > 0}" th:inline="javascript">
+    const statusLabels = [[${stats.chartLabels}]];
+    const statusValues = [[${stats.chartValues}]];
+    window.addEventListener("DOMContentLoaded", () => {
+        const canvas = document.getElementById("statusChart");
+        if (canvas && window.Chart) {
+            new Chart(canvas, {
+                type: "doughnut",
+                data: { labels: statusLabels, datasets: [{ data: statusValues, backgroundColor: ["#597ef7", "#ae8bf5", "#f0b547", "#41bd8a", "#f27c83", "#9aa7ba"], borderWidth: 0, hoverOffset: 5 }] },
+                options: { maintainAspectRatio: false, cutout: "72%", plugins: { legend: { position: "right", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, padding: 18, color: "#62708a", font: { family: "Inter, sans-serif", size: 12 } } } } }
+            });
+        }
+    });
+</script>
+</body>
+</html>

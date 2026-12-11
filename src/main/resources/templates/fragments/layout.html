@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar(activePage, userName)" class="sidebar">
+    <a class="brand sidebar-brand" th:href="@{/dashboard}"><span class="brand-mark">A</span><span>ApplyTrack</span></a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav class="side-nav">
+        <a th:href="@{/dashboard}" th:classappend="${activePage == 'dashboard' ? ' active' : ''}"><span class="nav-icon">◫</span>Overview</a>
+        <a th:href="@{/applications}" th:classappend="${activePage == 'applications' ? ' active' : ''}"><span class="nav-icon">▤</span>My applications</a>
+        <a th:href="@{/interviews}" th:classappend="${activePage == 'interviews' ? ' active' : ''}"><span class="nav-icon">◷</span>Interviews</a>
+        <a th:href="@{/analytics}" th:classappend="${activePage == 'analytics' ? ' active' : ''}"><span class="nav-icon">▥</span>Analytics</a>
+    </nav>
+    <div class="sidebar-bottom">
+        <a th:href="@{/profile}" th:classappend="${activePage == 'profile' ? ' active' : ''}"><span class="nav-icon">◉</span>Profile</a>
+        <div class="sidebar-user"><span class="user-avatar" th:text="${#strings.substring(userName, 0, 1).toUpperCase()}">A</span><span class="user-caption"><b th:text="${userName}">Account</b><small>Personal workspace</small></span></div>
+        <form th:action="@{/logout}" method="post"><button class="logout-button" type="submit"><span class="nav-icon">↪</span>Sign out</button></form>
+    </div>
+</aside>
+<div th:fragment="flash" class="flash-wrap">
+    <div th:if="${successMessage}" class="flash flash-success" role="status"><span>✓</span><span th:text="${successMessage}"></span></div>
+    <div th:if="${errorMessage}" class="flash flash-error" role="alert"><span>!</span><span th:text="${errorMessage}"></span></div>
+</div>
+</body>
+</html>

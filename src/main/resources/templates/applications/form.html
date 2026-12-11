@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${formTitle} + ' · ApplyTrack'">Application · ApplyTrack</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="app-body">
+<div th:replace="~{fragments/layout :: sidebar(${activePage}, ${userName})}"></div>
+<main class="main-content">
+    <header class="page-header"><div><div class="breadcrumb"><a th:href="@{/applications}">APPLICATIONS</a> <span>/</span> DETAILS</div><h1 th:text="${formTitle}">Add an application</h1><p>A few details now make follow-ups easier later.</p></div></header>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <form class="panel application-form" th:action="${formAction}" th:object="${applicationForm}" method="post">
+        <section class="form-section"><div class="form-section-title"><span class="section-number">01</span><div><h2>Role details</h2><p>Tell us about the opportunity.</p></div></div>
+            <div class="form-grid">
+                <label class="form-field">Company name <span class="required">*</span><input th:field="*{companyName}" placeholder="e.g. Acme Inc." required><small class="field-error" th:if="${#fields.hasErrors('companyName')}" th:errors="*{companyName}"></small></label>
+                <label class="form-field">Job title <span class="required">*</span><input th:field="*{jobTitle}" placeholder="e.g. Product Designer" required><small class="field-error" th:if="${#fields.hasErrors('jobTitle')}" th:errors="*{jobTitle}"></small></label>
+                <label class="form-field">Location<input th:field="*{location}" placeholder="e.g. Bengaluru · Hybrid"></label>
+                <label class="form-field">Salary / expected salary<input th:field="*{salary}" placeholder="e.g. ₹18–22 LPA"></label>
+                <label class="form-field">Applied date <span class="required">*</span><input type="date" th:field="*{appliedDate}" required><small class="field-error" th:if="${#fields.hasErrors('appliedDate')}" th:errors="*{appliedDate}"></small></label>
+                <label class="form-field">Application status <span class="required">*</span><select th:field="*{status}"><option th:each="option : ${statuses}" th:value="${option}" th:text="${option.label}"></option></select></label>
+                <label class="form-field form-span-two">Job posting URL<input type="url" th:field="*{jobUrl}" placeholder="https://company.com/careers/role"><small class="field-error" th:if="${#fields.hasErrors('jobUrl')}" th:errors="*{jobUrl}"></small></label>
+            </div>
+        </section>
+        <section class="form-section"><div class="form-section-title"><span class="section-number">02</span><div><h2>People &amp; interviews</h2><p>Keep important contacts and dates close.</p></div></div>
+            <div class="form-grid">
+                <label class="form-field">Recruiter name<input th:field="*{recruiterName}" placeholder="e.g. Jordan Lee"></label>
+                <label class="form-field">Recruiter email<input type="email" th:field="*{recruiterEmail}" placeholder="jordan@company.com"><small class="field-error" th:if="${#fields.hasErrors('recruiterEmail')}" th:errors="*{recruiterEmail}"></small></label>
+                <label class="form-field">Interview date &amp; time<input type="datetime-local" step="60" th:field="*{interviewDateTime}"></label>
+                <label class="form-field">Interview details<input th:field="*{interviewDetails}" placeholder="e.g. Round 2 · Hiring manager"></label>
+            </div>
+        </section>
+        <section class="form-section last-form-section"><div class="form-section-title"><span class="section-number">03</span><div><h2>Notes</h2><p>Anything you want to remember about this role.</p></div></div>
+            <label class="form-field">Additional notes<textarea th:field="*{notes}" rows="4" placeholder="Referral details, follow-up reminders, interview prep…"></textarea></label>
+        </section>
+        <div class="form-actions"><a class="button button-secondary" th:href="@{/applications}">Cancel</a><button type="submit" class="button button-primary">Save application</button></div>
+    </form>
+</main>
+</body>
+</html>
